@@ -54,16 +54,16 @@ class LichTiem:
         """Bỏ thao tác gần nhất, đưa danh sách về trạng thái trước thao tác đó, trả về mã tiêm chủng.
         Không có thao tác nào thì trả None.
         Mục 4.4: đẩy bộ thao tác vừa bỏ vào _lam_lai."""
-        if self._lich_su is None:
-            return None
+        # if self._lich_su is None:
+        #     return None
 
-        thao_tac = self._lich_su.pop()
-        _, ma_tiem, vi_tri = thao_tac
+        # thao_tac = self._lich_su.pop()
+        # _, ma_tiem, vi_tri = thao_tac
 
-        if  thao_tac == "dat":
+        # if  thao_tac == "dat":
 
 
-        return  _, ma_tiem, vi_tri
+        # return  _, ma_tiem, vi_tri
         # HOAN_THIEN
         pass
 
