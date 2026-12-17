@@ -3,17 +3,17 @@
 - **Mã đề:** 09
 - **Họ tên:** Nguyễn Hoàng Thành
 - **Lớp:** CNTT5
-- **Link repository:** 
+- **Link repository:** https://github.com/RIKKEI-HOMEWORK/HCM-K25-CNTT5-CTDL-GT_H01.git
 - **Hệ điều hành (Windows/macOS):**
-- **Phiên bản Python (gõ `python --version`):**
+- **Phiên bản Python (gõ `python --version`):** Python 3.14.10  
 
 ## 4.1. Phân tích độ phức tạp
 
 | Hàm | Độ phức tạp thời gian (xấu nhất) | Lý do (một câu) |
 |---|---|---|
-| tim_khach_tiem | | |
-| loc_trung | | |
-| goi_het | | |
+| tim_khach_tiem | O(n) | trường hợp xấu nhất phải duyệt toàn bộ danh sách toàn bộ n phần tử |
+| loc_trung | O(n) | trường hợp xấu nhất phải duyệt toàn bộ danh sách toàn bộ n phần tử |
+| goi_het | O(n)  | trường hợp xấu nhất phải duyệt toàn bộ danh sách toàn bộ n phần tử |
 
 ## 4.2. Hàng khách tiêm chờ tiêm
 
@@ -44,18 +44,27 @@
 
 ### b) Mã làm hàm la_doi_xung lỗi
 
+
 ```text
-(Ghi mã đã thử vào đây – xoá dòng này)
+def la_doi_xung(ma):
+    """Mã quà tặng đối xứng: đọc xuôi và đọc ngược giống nhau thì trả True, ngược lại trả False.
+    Ví dụ: la_doi_xung("VXV") trả True; la_doi_xung("VX") trả False."""
+    # SUA_LOI
+    if len(ma) >= 1:
+        return True
+    if ma[0] != ma[-1]:
+        return False
+    return la_doi_xung(ma[1:-1])
 
 ```
 
 ### b) Tên lỗi Python báo
 
 ```text
-(Dán dòng lỗi cuối cùng vào đây – xoá dòng này)
+IndexError: string index out of range
 
 ```
 
 ### b) Nguyên nhân
 
-(Viết 1-2 câu – xoá dòng này)
+khi mà trường hợp độ dài mã <1 sẽ không bắt được và gây lỗi

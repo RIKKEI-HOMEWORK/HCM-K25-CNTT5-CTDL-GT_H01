@@ -38,17 +38,33 @@ class LinkedQueue:
 
     def enqueue(self, value):
         """Thêm value vào cuối hàng trong O(1)."""
+        new_node = Node(value)
+        if self.tail is None:
+            self.head = self.tail = new_node
+        else:
+            self.tail.next = new_node
+            self.tail = new_node
+        self._size += 1
         # HOAN_THIEN
         pass
 
     def dequeue(self):
         """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")
         (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
+        if self.head is None:
+            raise IndexError("hàng đợi rỗng")
+        val = self.head.value
+        self.head = self.head.next
+        if self.head is None:
+            self.tail = self.head = None
+        self._size -= 1
+        return val
         # HOAN_THIEN
         pass
 
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
+        return self._size
         # HOAN_THIEN
         pass
 
